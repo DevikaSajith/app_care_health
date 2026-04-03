@@ -1,8 +1,8 @@
 :root {
-    --primary: #4F46E5;
-    --primary-hover: #4338CA;
-    --secondary: #10B981;
-    --dark: #111827;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --secondary: #3b82f6;
+    --dark: #0f172a;
     --text: #F9FAFB;
     --glass-bg: rgba(255, 255, 255, 0.1);
     --glass-border: rgba(255, 255, 255, 0.2);
@@ -17,7 +17,7 @@
 }
 
 body {
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background: linear-gradient(135deg, #020617, #0f172a, #1e3a8a);
     background-size: 400% 400%;
     animation: gradientBG 15s ease infinite;
     color: var(--text);

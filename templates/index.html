@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareBridge | Healthcare Support</title>
+    <meta name="description" content="Reach out for patient support or volunteer registration at CareBridge.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Welcome to <span>CareBridge</span></h1>
+            <p>Connecting patients with care and empowering volunteers to make a difference.</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="form-section">
+            <h2>Join Our Network</h2>
+            <p>Fill out the form below to request support or become a volunteer.</p>
+            
+            <form id="registrationForm" class="glass-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="type">I want to...</label>
+                    <select id="type" name="type" required>
+                        <option value="" disabled selected>Select an option</option>
+                        <option value="patient">Receive Patient Support</option>
+                        <option value="volunteer">Become a Volunteer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message (Optional)</label>
+                    <textarea id="message" name="message" rows="4" placeholder="How can we help?"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Request</button>
+                <div id="formFeedback" class="feedback"></div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Chatbot UI -->
+    <div class="chat-widget">
+        <button id="chatToggle" class="chat-toggle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </button>
+        
+        <div id="chatBox" class="chat-box hidden box-glass">
+            <div class="chat-header">
+                <h3>CareBot 🤖</h3>
+                <button id="chatClose" class="chat-close">&times;</button>
+            </div>
+            <div id="chatMessages" class="chat-messages">
+                <div class="message bot-message">Hello! I'm CareBot. Ask me about registration, volunteering, or our help center hours!</div>
+            </div>
+            <form id="chatForm" class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Type your question..." autocomplete="off">
+                <button type="submit" class="send-btn">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
